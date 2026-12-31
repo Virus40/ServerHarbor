@@ -33,3 +33,12 @@ class ImportPolarTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             mod.import_configuration(self.cfg["mode"],self.path,self.run_fixture(dict(self.cfg,license_key="secret")))
         self.assertEqual(self.path.read_text(),"unchanged")
+
+    def test_explicit_legacy_application(self):
+        from serverharbor import APP_ID,LEGACY_APP_ID
+        run=self.run_fixture(self.cfg)
+        mod.import_configuration(self.cfg["mode"],self.path,run,source_id=LEGACY_APP_ID)
+        self.assertIn(LEGACY_APP_ID,run.call_args.args[0])
+        self.assertNotIn(APP_ID,run.call_args.args[0])
+        with self.assertRaises(ValueError):
+            mod.import_configuration(self.cfg["mode"],self.path,run,source_id="unrelated.app.ID")

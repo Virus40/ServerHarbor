@@ -73,8 +73,12 @@ class ReleaseReadiness(unittest.TestCase):
 
     def test_candidate_is_not_public_ready(self):
         e = self.errors(stage="publication")
-        for term in ("stable release", "homepage", "bugtracker", "screenshots", "license", "Private test app ID"):
+        for term in ("stable release", "screenshots", "license"):
             self.assertTrue(any(term in x for x in e), e)
+
+    def test_legacy_identity_blocked(self):
+        from serverharbor import LEGACY_APP_ID
+        self.assertTrue(any("Private test app ID" in x for x in self.errors(stage="publication",app_id=LEGACY_APP_ID)))
 
     def test_version_mismatch(self):
         self.assertTrue(any("version" in x for x in self.errors(version="99.0.0")))

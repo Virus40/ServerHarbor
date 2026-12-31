@@ -39,8 +39,8 @@ From the extracted source directory on CachyOS:
 ```fish
 python3 scripts/configure-polar.py
 bash scripts/build-local-flatpak.sh
-flatpak run io.github.froaku.ServerHarbor --version
-flatpak run io.github.froaku.ServerHarbor
+flatpak run io.github.virus40.ServerHarbor --version
+flatpak run io.github.virus40.ServerHarbor
 ```
 
 The interactive script writes only the public configuration. Enter sandbox when testing. Then open Upgrade. Test checkout using Polar's sandbox payment procedure, retrieve the license from your test customer portal, paste it into Activate / restore license, and confirm Pro features open. Test reopening the app, renewal and cancellation (including access through the paid period and revocation after), lifetime restoration, refund/revocation, malformed/wrong benefit keys, and temporary network loss. Confirm all existing saved layouts and profiles survive a downgrade. Test the actual price and one-time/recurring setting in each hosted checkout before live sales. The app cannot independently inspect catalog prices from public links; correct them in Polar and rebuild if necessary.

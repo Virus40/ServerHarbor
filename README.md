@@ -1,10 +1,10 @@
-# ServerHarbor v1.0.0-rc1 — Private release candidate
+# ServerHarbor v1.0.0-rc2 — Private release candidate
 
-A native GTK 4/libadwaita Linux server management desktop app targeting KDE Discover (through Flatpak/Flathub). No ads, account, telemetry or server-side installer. This is a **source release**, not a published store listing and not a precompiled Flatpak. The existing app ID is retained for upgrades. Public repository ownership, licensing, authentic screenshots, target-desktop tests and review are still required. Start with [Release candidate checklist](RELEASE-CANDIDATE.md). The included AI-assisted local manifest is for private testing only; do not submit it to Flathub.
+A native GTK 4/libadwaita Linux server management desktop app targeting KDE Discover (through Flatpak/Flathub). No ads, account, telemetry or server-side installer. This is a **source release**, not a published store listing and not a precompiled Flatpak. This RC uses the new Virus40 app ID and installs side by side with the old private RC1. Public repository ownership, licensing, authentic screenshots, target-desktop tests and review are still required. Start with [Release candidate checklist](RELEASE-CANDIDATE.md). The included AI-assisted local manifest is for private testing only; do not submit it to Flathub.
 
 ## Private RC and store preparation
 
-Run `python3 scripts/check-release.py --mode live` for the shipped live configuration (or `--mode sandbox` for a separately configured private sandbox copy). `--stage publication` deliberately blocks this RC. The planned new public identity under Virus40 must be confirmed and migrated separately. Proprietary/source-available release terms have not yet been supplied. Read the [qualification checklist](RELEASE-CANDIDATE.md) before any public release.
+Run `python3 scripts/check-release.py --mode live` for the shipped live configuration (or `--mode sandbox` for a separately configured private sandbox copy). `--stage publication` deliberately blocks this RC. The new identity is implemented and the repository has been created privately; public reachability and publication checks remain outstanding. Proprietary/source-available release terms have not yet been supplied. Read the [qualification checklist](RELEASE-CANDIDATE.md) before any public release.
 
 ## Editions
 
@@ -62,7 +62,7 @@ Select **Settings → Appearance** to change theme, accent, window-background op
 Use **Settings → Check password storage**, or run the following read-only diagnostic from your desktop:
 
 ```fish
-flatpak run io.github.froaku.ServerHarbor --keyring-check
+flatpak run io.github.virus40.ServerHarbor --keyring-check
 ```
 
 The check does not read or print any password, and does not retrieve a master secret or unlock a wallet. It checks whether the Flatpak Secret portal is advertised or a direct default collection is available. Portal advertisement does not prove successful storage. libsecret chooses its backend: an encrypted portal-backed keyring or the desktop Secret Service. Enable/unlock a compatible desktop wallet or portal provider and retry the remembered sign-in. First password sign-in verifies SSH with a separate read-only command and saves/verifies before collecting overview metrics. The app does not store a plaintext backup or save sudo passwords.
@@ -115,7 +115,7 @@ The client uses Ollama's [model catalog](https://docs.ollama.com/api/tags) and [
 1. v0.9.0 — Intelligent Recovery.
 2. v0.10.0 — Server Migration.
 3. v0.11.0 — Server Assistant; v0.12.0 — improved diagnosis and GTK stabilization.
-4. v1.0.0-rc1 — private release candidate — real desktop/remote tests, secure checkout and license lifecycle tests, documentation, accessibility, AppStream/Flatpak packaging and Flathub submission review. Discover availability is not guaranteed until Flathub accepts the application.
+4. v1.0.0-rc1 and rc2 — private release candidates — real desktop/remote tests, secure checkout and license lifecycle tests, documentation, accessibility, AppStream/Flatpak packaging and Flathub submission review. Discover availability is not guaranteed until Flathub accepts the application.
 
 ## CachyOS / Arch — test the source first
 
@@ -136,8 +136,8 @@ The release clears root focus before removing a focused widget subtree, before d
 After building, run the normal synthetic smoke test plus a diagnostic run with GLib critical assertions treated as fatal **only for the synthetic test**:
 
 ```fish
-flatpak run --env=G_DEBUG=fatal-criticals io.github.froaku.ServerHarbor --ui-smoke-test
-flatpak run --env=G_DEBUG=fatal-criticals io.github.froaku.ServerHarbor --ui-smoke-test --pro-preview
+flatpak run --env=G_DEBUG=fatal-criticals io.github.virus40.ServerHarbor --ui-smoke-test
+flatpak run --env=G_DEBUG=fatal-criticals io.github.virus40.ServerHarbor --ui-smoke-test --pro-preview
 ```
 
 The Pro smoke includes a focused assistant button rebuild and checks that the old focused widget is detached. It never connects to SSH, Polar or Ollama. If the normal app still emits a critical, note which tab/button and whether it was opening, refreshing, switching or closing the window; this will help isolate the remaining lifecycle path. Do not set fatal-critical mode for normal server management.
@@ -147,9 +147,9 @@ The Pro smoke includes a focused assistant button rebuild and checks that the ol
 ```fish
 sudo pacman -S --needed flatpak flatpak-builder
 bash scripts/build-local-flatpak.sh
-flatpak run io.github.froaku.ServerHarbor --version
-flatpak run io.github.froaku.ServerHarbor --ui-smoke-test
-flatpak run io.github.froaku.ServerHarbor
+flatpak run io.github.virus40.ServerHarbor --version
+flatpak run io.github.virus40.ServerHarbor --ui-smoke-test
+flatpak run io.github.virus40.ServerHarbor
 ```
 
 The optional UI smoke test opens a temporary, non-interactive window for a few seconds, checks that the Overview, Assistant, Intelligent Recovery, HarborGuard, Time Machine, Migration, Services, Containers, Commands, Setup, Terminal, Files, Compose, Updates and Pro/History pages are mapped, allocated space, and contain their expected synthetic fixtures, prints a PASS/FAIL result for each, then closes. It uses a separate temporary profile store and never connects to a server.
@@ -160,21 +160,37 @@ The unmodified source uses the live checkout URLs. An intentionally imported san
 
 Uninstall without deleting saved profiles:
 ```fish
-flatpak uninstall --user io.github.froaku.ServerHarbor
+flatpak uninstall --user io.github.virus40.ServerHarbor
 ```
 
-## Keep your existing sandbox license when upgrading
+## Transition from the previous private app identity
 
-This source ships the existing **live** checkout configuration by default. If the installed Flatpak is your working Polar sandbox build, import its public configuration BEFORE replacing that Flatpak:
+RC2 uses `io.github.virus40.ServerHarbor`; RC1 uses `io.github.froaku.ServerHarbor`. They are separate local installs with different stores and keyring namespaces. Keep RC1 as rollback. In a **separate extracted source copy**, not the Git checkout, preserve your working sandbox configuration before building:
 
 ```fish
-python3 scripts/import-installed-polar.py --mode sandbox
+python3 scripts/import-installed-polar.py --mode sandbox --from-legacy
+and python3 scripts/check-release.py --mode sandbox
 and bash scripts/build-local-flatpak.sh
-flatpak run io.github.froaku.ServerHarbor --version
-flatpak run io.github.froaku.ServerHarbor
 ```
 
-The import checks the requested mode and schema, never reads or copies a license key, and leaves the source unchanged if the import fails before writing. The app ID and data path remain the same; Polar will revalidate the existing environment-specific key at launch. For production, leave the shipped live configuration intact; do not use sandbox keys with it.
+If RC1 is configured for live billing and that is the intended environment, use the shipped live config instead. The import reads only validated public Polar IDs and links from the chosen installed Flatpak; it never copies the customer license. Stop if the requested mode does not match. Do not commit sandbox-specific config changes into the live upstream source.
+
+Before opening the new app normally, close both applications and optionally transfer validated profiles and simple appearance preferences from the old Flatpak. Run this from the host terminal, not a Flatpak shell:
+
+```fish
+python3 scripts/migrate-local-identity.py
+and python3 scripts/migrate-local-identity.py --apply
+```
+
+The first command is a read-only preview; the second creates the new store only if it does not exist. If you already started RC2 normally, migration refuses to overwrite even an empty store. Keep any existing data and enter profiles manually; no automatic destructive reset is supplied. Imported profiles retain their endpoint/name/port and have auto-connect disabled. Verify host fingerprints independently and sign in again; remember passwords only after authenticating. Re-enter the existing customer license through the app (matching sandbox/live), without purchasing again. Extra imported profiles remain subject to the two-server Free limit until Pro is granted. SSH vault entries, trust pins, licenses, notes, custom dashboard layouts, monitoring/change history and recovery/configuration archives stay in RC1, not exported to RC2.
+
+After confirming the new installation is working, use its menu launcher or the explicit ID:
+
+```fish
+flatpak run io.github.virus40.ServerHarbor
+```
+
+For rollback, just launch `flatpak run io.github.froaku.ServerHarbor`. Neither local identity is automatically uninstalled. Retain the old installation to access historical data. The local test manifest remains private and is not a Flathub submission manifest.
 
 ## HarborGuard — diagnostics and change intelligence
 
@@ -238,7 +254,7 @@ For SSH keys already loaded in a desktop agent, check `ssh-add -l`. If no sessio
 - Single-click a sidebar entry to select it; double-click or use **Edit** to change its name, address, username or port.
 - Changing hostname/port creates a new profile identity to avoid applying the old host key/history to a different destination. The updated profile must be independently verified.
 - To delete a saved server, select it, click **Remove**, and confirm. The stored list is updated before the sidebar is rebuilt. Deleting a profile does not delete or change the remote server.
-- The existing Flatpak application ID is intentionally unchanged so upgrading preserves saved profiles and trusted keys. The app name and example usernames in the user interface are generic.
+- RC2 changes the private development Flatpak ID. See the identity transition section for optional profile migration and fresh independent host key verification. The app name and example usernames in the user interface are generic.
 
 ## Administrator access
 
@@ -270,7 +286,7 @@ References checked for this implementation: https://docs.portainer.io/start/inst
 
 Pinned SSH keys are stored in the app data folder, independently from host SSH known_hosts. Changed keys fail closed. When a server is legitimately reinstalled or rotated, independently re-verify, then remove and recreate the local profile. Never accept a key change without verifying it.
 
-Native app data: `${XDG_DATA_HOME:-~/.local/share}/serverharbor`. Flatpak: normally `~/.var/app/io.github.froaku.ServerHarbor/data/serverharbor`. Profile removal deletes its local pin, history, dashboard override and saved-keyring reuse marker, and requests keyring entry cleanup, not remote data. No plaintext passwords are written to ServerHarbor profile data. The optional remembered SSH secret is stored by libsecret (desktop keyring or encrypted portal-backed storage). The retained measurements are recorded while Pro is active and performing refreshes. History is not encrypted at rest; protect your account.
+Native app data: `${XDG_DATA_HOME:-~/.local/share}/serverharbor`. Flatpak: normally `~/.var/app/io.github.virus40.ServerHarbor/data/serverharbor`. Profile removal deletes its local pin, history, dashboard override and saved-keyring reuse marker, and requests keyring entry cleanup, not remote data. No plaintext passwords are written to ServerHarbor profile data. The optional remembered SSH secret is stored by libsecret (desktop keyring or encrypted portal-backed storage). The retained measurements are recorded while Pro is active and performing refreshes. History is not encrypted at rest; protect your account.
 
 ## Customize dashboard (Pro)
 
@@ -285,7 +301,7 @@ Click **Edit dashboard** on Overview (including before connecting). The modal ed
 For a graphical test using temporary data, run:
 
 ```fish
-flatpak run io.github.froaku.ServerHarbor --ui-smoke-test --pro-preview
+flatpak run io.github.virus40.ServerHarbor --ui-smoke-test --pro-preview
 ```
 
 It checks existing tabs plus a saved custom note and the editor preview. It does not connect to a real server. This release does not introduce application-specific integrations, arbitrary script cards.
@@ -310,7 +326,7 @@ References: https://gnome.pages.gitlab.gnome.org/pygobject-docs/Vte-3.91/class-T
 
 ## Upgrade or roll back
 
-Close the running app before building and installing an update. Run the new release's local build script. The same Flatpak application ID and profile format are used, so existing profiles persist. If a rollback is needed, close the app and run the prior release's build script again. The five-field servers.json profile format is unchanged; older versions do not enforce the new two-profile cap; older versions ignore auto-connect markers and do not use desktop keyring entries. The keyring entry may remain until explicitly forgotten or removed through the keyring manager.
+Close the running app before building and installing an update. Run the new release's local build script. The profile format is unchanged. RC2 changes the app ID, so RC1 profiles persist separately; use the identity transition procedure. For RC1 rollback close RC2 and launch the original app. The five-field servers.json profile format is unchanged; older versions do not enforce the new two-profile cap; older versions ignore auto-connect markers and do not use desktop keyring entries. The keyring entry may remain until explicitly forgotten or removed through the keyring manager.
 
 ## What is verified
 

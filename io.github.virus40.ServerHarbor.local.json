@@ -1,5 +1,5 @@
 {
-  "app-id": "io.github.froaku.ServerHarbor",
+  "app-id": "io.github.virus40.ServerHarbor",
   "runtime": "org.gnome.Platform",
   "runtime-version": "50",
   "sdk": "org.gnome.Sdk",
@@ -54,9 +54,9 @@
         "install -m 644 serverharbor/billing_config.json /app/lib/serverharbor/serverharbor/",
         "chmod 755 /app/lib/serverharbor/serverharbor/askpass.py",
         "install -Dm755 scripts/serverharbor /app/bin/serverharbor",
-        "install -Dm644 data/io.github.froaku.ServerHarbor.desktop /app/share/applications/io.github.froaku.ServerHarbor.desktop",
-        "install -Dm644 data/io.github.froaku.ServerHarbor.metainfo.xml /app/share/metainfo/io.github.froaku.ServerHarbor.metainfo.xml",
-        "install -Dm644 data/io.github.froaku.ServerHarbor.svg /app/share/icons/hicolor/scalable/apps/io.github.froaku.ServerHarbor.svg"
+        "install -Dm644 data/io.github.virus40.ServerHarbor.desktop /app/share/applications/io.github.virus40.ServerHarbor.desktop",
+        "install -Dm644 data/io.github.virus40.ServerHarbor.metainfo.xml /app/share/metainfo/io.github.virus40.ServerHarbor.metainfo.xml",
+        "install -Dm644 data/io.github.virus40.ServerHarbor.svg /app/share/icons/hicolor/scalable/apps/io.github.virus40.ServerHarbor.svg"
       ],
       "sources": [
         {

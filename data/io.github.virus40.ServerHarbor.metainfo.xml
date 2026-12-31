@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>io.github.froaku.ServerHarbor</id>
+  <id>io.github.virus40.ServerHarbor</id>
   <name>ServerHarbor</name>
   <summary>Monitor and administer Linux servers over SSH</summary>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>LicenseRef-proprietary</project_license>
-  <developer id="io.github.froaku">
-    <name>ServerHarbor</name>
+  <developer id="io.github.virus40">
+    <name>Virus40</name>
   </developer>
   <description>
     <p>ServerHarbor is a local-first Linux server management application. Connect to servers over SSH using an SSH agent or password, verify their host keys, and monitor system resources.</p>
@@ -18,10 +18,13 @@
     </ul>
     <p>The free edition has no ads or telemetry. Optional Pro features include unlimited servers, a customizable dashboard, Compose deployment, update tools, HarborGuard change intelligence, Time Machine configuration recovery points, Intelligent Recovery, staged Server Migration and a read-only Server Assistant with optional local-model explanations. Plans: US $5.99 monthly, $59.99 annually, or $79.99 lifetime; Checkout and license verification use Polar. Pro requires periodic internet access for license verification; the free edition does not require a license or an account.</p>
   </description>
-  <launchable type="desktop-id">io.github.froaku.ServerHarbor.desktop</launchable>
+  <url type="homepage">https://github.com/Virus40/ServerHarbor</url>
+  <url type="bugtracker">https://github.com/Virus40/ServerHarbor/issues</url>
+  <launchable type="desktop-id">io.github.virus40.ServerHarbor.desktop</launchable>
   <categories><category>System</category><category>Monitor</category></categories>
   <content_rating type="oars-1.1" />
   <releases>
+    <release version="1.0.0-rc2" date="2026-12-30" type="development"><description><p>New project identity under Virus40, isolated installation, and an optional local-only migration of validated server profiles and appearance settings.</p></description></release>
     <release version="1.0.0-rc1" date="2026-12-30" type="development"><description><p>First private release candidate. Includes source-readiness checks and distinct local sandbox and live build labels. Retains the existing Free and Pro capabilities.</p></description></release>
     <release version="0.12.0" date="2026-12-30" type="development"><description><p>Improves Server Assistant with evidence-linked possible causes, selected log indicators, authorized Docker inventory retry and reviewed optional follow-up. Focus-safe GTK page rebuilding and a focused-redraw smoke test.</p></description></release>
     <release version="0.11.0" date="2026-12-30" type="development"><description><p>Server Assistant Pro adds local rules, aliased diagnostics, reviewed optional Ollama explanations and user-selected log excerpts. No model tools or automatic actions.</p></description></release>

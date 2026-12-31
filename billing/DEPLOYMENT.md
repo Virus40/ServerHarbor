@@ -74,7 +74,7 @@ Copy only the public PEM from the billing host to your build desktop. Run in the
 ```fish
 python3 scripts/configure-billing.py --api-url https://YOUR-REAL-TEST-DOMAIN --public-key /path/to/public.pem --mode test
 bash scripts/build-local-flatpak.sh
-flatpak run io.github.froaku.ServerHarbor
+flatpak run io.github.virus40.ServerHarbor
 ```
 
 The local build includes only public endpoint, public key, Python desktop files and dependencies; the billing backend, database and secret keys are not packaged. Billing-configured builds disable the normal --pro-preview flag. The synthetic UI smoke test uses temporary fixtures only and cannot grant access to real profiles. Default unconfigured builds allow local preview but never initiate a real payment.

@@ -1,0 +1,8 @@
+# Python-generated files and local build output
+__pycache__/
+*.py[cod]
+*.flatpak
+.flatpak-builder/
+build-dir/
+.env
+.env.*

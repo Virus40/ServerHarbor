@@ -1,30 +1,31 @@
-# ServerHarbor 1.0.0-rc1 — private qualification and public release preparation
+# ServerHarbor 1.0.0-rc2 — private qualification and public release preparation
 
-**Status: private RC, not submitted, not approved, not a public stable release.** Freeze feature development while qualifying this build. Keep the previously working 0.12.0 archive available for rollback. Public publication requires a separate stable source release after completing the checks below.
+**Status: private RC, not submitted, not approved, not a public stable release.** Freeze feature development while qualifying this build. Keep the previously working RC1 installation and archive available for rollback. Public publication requires a separate stable source release after completing the checks below.
 
 ## 1. Local testing
 
-The old ID is intentionally retained in this RC so it updates your existing local installation. It is not the intended new public identity. The shipped public-only Polar configuration is live; no real purchase is needed to test the app. If your installed copy is the working sandbox build, preserve the sandbox configuration before building:
+This RC installs the intended upstream identity separately from RC1. Keep the old app and its data untouched while testing. The shipped public-only Polar configuration is live; no real purchase is needed to test the app. If your installed copy is the working sandbox build, preserve the sandbox configuration before building:
 
 ```fish
-python3 scripts/import-installed-polar.py --mode sandbox
+python3 scripts/import-installed-polar.py --mode sandbox --from-legacy
 python3 scripts/check-release.py --mode sandbox
 bash scripts/build-local-flatpak.sh
 ```
 
-If import fails, stop and correct sandbox configuration using the Polar setup documentation rather than testing a live checkout by accident. If testing the unmodified live-configured candidate, run the check with `--mode live` instead and do not submit payment while testing. The local test build labels its bundle with the environment; the installed application ID is unchanged, and the two environments' license key records remain separate. The build script uses the existing private development manifest, **not a Flathub submission manifest**.
+If import fails, stop and correct sandbox configuration using the Polar setup documentation rather than testing a live checkout by accident. If testing the unmodified live-configured candidate, run the check with `--mode live` instead and do not submit payment while testing. The local test build labels its bundle with the environment; the new installed ID is distinct from RC1 and each environment has its own license records. The build script uses the renamed private development manifest, **not a Flathub submission manifest**. Keep sandbox config changes in a separate extracted build copy.
 
 ```fish
-flatpak run io.github.froaku.ServerHarbor --version
-flatpak run --env=G_DEBUG=fatal-criticals io.github.froaku.ServerHarbor --ui-smoke-test
-flatpak run --env=G_DEBUG=fatal-criticals io.github.froaku.ServerHarbor --ui-smoke-test --pro-preview
-flatpak run io.github.froaku.ServerHarbor --keyring-check
-flatpak run io.github.froaku.ServerHarbor
+flatpak run io.github.virus40.ServerHarbor --version
+flatpak run --env=G_DEBUG=fatal-criticals io.github.virus40.ServerHarbor --ui-smoke-test
+flatpak run --env=G_DEBUG=fatal-criticals io.github.virus40.ServerHarbor --ui-smoke-test --pro-preview
+flatpak run io.github.virus40.ServerHarbor --keyring-check
 ```
 
-Smoke runs use only a temporary fixture store, not your license, SSH profiles or local model; the final command opens the normal app. The keyring check detects an available backend but does not prove that your first remembered password saves. Real graphical and remote testing remains mandatory. Never enable fatal-criticals in normal use.
+Smoke runs use only a temporary fixture store, not your license, SSH profiles or local model; these commands do not open the normal profile store. If you want to import profiles, follow section 3 before your first normal launch. The keyring check detects an available backend but does not prove that your first remembered password saves. Real graphical and remote testing remains mandatory. Never enable fatal-criticals in normal use.
 
 ## 2. Target desktop and billing QA
+
+RC1 evidence reported by the owner: version 1.0.0-rc1, 15/15 mapped Free pages and 15/15 mapped Pro-preview pages with expected fixtures, grouped navigation and appearance creation, focused Assistant redraw and Pro custom-card preview passed with GTK fatal criticals enabled. This is valuable target desktop evidence for RC1, not a real remote/billing test or RC2 result. Repeat after the identity change.
 
 Use an authorized disposable Linux VM/container-capable test host, with a test account and data you can replace. Do not exercise upgrades, repairs, deployment or migration on production services. Record actual outcomes (Pass/Fail/Not run), date, desktop/runtime and any reproducible errors; do not count a mock or source test as a real integration pass.
 
@@ -46,9 +47,16 @@ Current release design validates Polar at startup and periodically (roughly 10 m
 
 ## 3. Public identity and license
 
-Owner chose the GitHub account **Virus40**, with assumed repository name **ServerHarbor** (confirm the exact repository URL and ownership). Intended public ID: `io.github.virus40.ServerHarbor` (verify with Flathub naming rules). This RC deliberately keeps its previous development ID. Create/verify the real upstream repository under the chosen account. A GitHub repository can serve as the project's homepage and issue tracker; no independent website is required. A stable tag and publicly accessible source archive must actually exist before references to them are used.
+The owner created the private upstream repository **Virus40/ServerHarbor**, pushed the RC1 source and tag, and reported successful Free/Pro RC1 graphical smoke tests on CachyOS. RC2 uses `io.github.virus40.ServerHarbor` across app runtime, launcher, assets, local testing build and keyring namespace. The actual repository homepage and issue-tracker paths are recorded in upstream metadata; confirm availability publicly before stable submission. A GitHub repository can serve as the project's homepage and issue tracker; no independent website is required.
 
-Before switching identities, plan and test migration: the public Flatpak will have a different app data directory, keyring namespace and launcher. Do not request unrestricted host filesystem access, copy desktop vault files or export SSH passwords. Preserve the original install during transition; safely transfer only explicitly reviewed non-secret profile/appearance data and verify SSH host keys again. Users can re-enter and optionally remember passwords, and manually restore a Polar customer license using the same environment/benefit. Confirm both installations remain isolated and the old one can still be used as rollback. No ID migration is implemented in this RC.
+Before opening RC2 normally, optionally preview and apply migration from a desktop terminal with both apps closed:
+
+```fish
+python3 scripts/migrate-local-identity.py
+and python3 scripts/migrate-local-identity.py --apply
+```
+
+The migration validates and stages the legacy server names/endpoints/login names/ports and allowed appearance preferences. Auto-connect is disabled. It refuses an existing new store and does not read/copy saved passwords, trust pins, customer license keys, dashboard notes or historical archives. Reverify SSH fingerprints independently, reenter SSH passwords and restore the same customer license from Polar. Do not request broad filesystem access or copy vault files. Test both installations side by side and keep RC1 as rollback.
 
 Owner chose **proprietary with source available for review and optional paid Pro**. The existing MetaInfo has a provisional proprietary license identifier, not a legal license grant. Choose reviewed actual terms governing source access, app use, and legal redistribution by Flathub; ensure terms and identifier match, and include the license in source and installed distribution as applicable. Audit bundled dependency licenses and notices separately. Do not publish source code before selecting the terms. If any terms are unclear, seek qualified legal advice. Do not treat paying for Pro as a substitute for a distribution license.
 
@@ -63,7 +71,7 @@ Owner chose **proprietary with source available for review and optional paid Pro
 python3 scripts/check-release.py --stage publication --mode live
 ```
 
-This is a local upstream structural checklist, not the official Flathub linter, legal review, security review or acceptance test. It currently **must fail**: RC version, old app ID, missing real URLs/screenshots and actual license are blockers. Even a zero exit code later does not authorize publication. Complete the real tests, fix all discovered regressions, and only then create a stable release.
+This is a local upstream structural checklist, not the official Flathub linter, legal review, security review or acceptance test. It currently **must fail**: RC version, missing authentic screenshots and actual license are structural blockers; private URLs still require public accessibility checks and the other qualification gates remain. Even a zero exit code later does not authorize publication. Complete the real tests, fix all discovered regressions, and only then create a stable release.
 
 ## 5. Human-owned Flathub submission
 
@@ -75,4 +83,4 @@ When ready, follow the official instructions yourself, including independent hum
 
 ## 6. Rollback
 
-If any RC issue prevents ordinary use, close the app, return to your saved v0.12.0 source folder, ensure its Polar mode matches the one you intend to test, and rerun its local build script. Keep the same old app ID and do not delete user data. The RC changed only versioning, upstream metadata, documentation and private build/readiness tooling; it does not introduce new data schema or server operation changes. A future public ID change requires a separate migration plan.
+If any RC2 issue prevents ordinary use, close RC2 and launch RC1 with `flatpak run io.github.froaku.ServerHarbor`. Its profiles, keyring, trust, license and saved history remain in their original store. Do not uninstall either app with data deletion. RC2 does not introduce new remote operations or change the existing profile schema. Target-desktop migration, keyring and billing checks remain required.

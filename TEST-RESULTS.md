@@ -1,14 +1,12 @@
-# ServerHarbor 1.0.0-rc1 — verification
+# ServerHarbor 1.0.0-rc2 — verification
 
-- 494 automated tests passed (481 existing plus 13 new).
-- Added structural tests for live/sandbox separation, invalid or disabled configuration, explicitly disabled preview, old public identity blocker, stable/prerelease consistency, price disclosures, placeholder URL refusal, and required files. No network requests or real checkout in these checks.
-- Private candidate readiness check passed; public-readiness check intentionally exits 1 on the six known blockers.
-- Desktop launcher validation passed without warnings; local build script syntax, archive integrity and exact unchanged private local manifest and Polar configuration checked.
-- The application implementation has not changed since v0.12.0 except its version string. This release is a qualification freeze, not a new-feature release.
-- GTK4/libadwaita runtime, Flatpak, Flatpak Builder, AppStream CLI and a real model are unavailable here. Target graphical tests, real SSH operations, actual payment lifecycle and official store review are not verified. No real endpoint or transaction was contacted. See RELEASE-CANDIDATE.md for the remaining test matrix.
-- The private RC retains the previous app ID. Intended new public identity under Virus40 is not yet established or migrated. The provisional license declaration does not establish redistribution terms.
-
-## Automated test output
+- 509 automated tests passed (494 from RC1 plus 15 new).
+- Added tests for distinct application stores, no-write preview, safe validated profile and appearance migration, disabled auto-connect, no trust/password/history/license transfer, preservation of original files, destination collisions, malformed or duplicate profiles, linked files, running app guard, and failed staged import cleanup.
+- Explicit old-ID Polar public-only configuration import and old public identity readiness gate covered. Existing paid feature behavior and live public configuration are unchanged.
+- Desktop launcher validation, script syntax and local source checks passed. Local manifest identity strings were renamed only; dependency versions, build settings and permission scope are unchanged. The private manifest is not suitable for Flathub submission.
+- Public structural check deliberately fails for RC version, missing authentic screenshots and actual distribution license. The private repository's homepage and issue path still require public accessibility confirmation. No official review performed.
+- Owner-reported RC1 CachyOS evidence: Free 15/15 and Pro preview 15/15 pages, grouped navigation, appearance dialog, focused Assistant redraw and custom card preview passed with GTK fatal criticals enabled. This does not verify RC2 or real SSH, keyring, purchase or subscription lifecycle behavior.
+- This environment has no GTK Flatpak runtime, Flatpak Builder or AppStream CLI. RC2 side-by-side install, actual legacy store migration, keyring sign-in, real model, Polar payment and remote operations must be verified on the target desktop or authorized test host. No real external endpoint or account operation performed.
 
 ```text
 test_appearance_is_independent_of_profile_and_pro_layouts (test_appearance_passwords.AppearanceTests.test_appearance_is_independent_of_profile_and_pro_layouts) ... ok
@@ -241,6 +239,7 @@ test_partial_filesystem_rows_do_not_claim_complete (test_harborguard.ProbeTests.
 test_partial_metrics_preserve_resource_findings (test_harborguard.ProbeTests.test_partial_metrics_preserve_resource_findings) ... ok
 test_pro_scan_and_coverage (test_harborguard.ProbeTests.test_pro_scan_and_coverage) ... ok
 test_socket_sharing_is_not_conflict (test_harborguard.ProbeTests.test_socket_sharing_is_not_conflict) ... ok
+test_explicit_legacy_application (test_import_polar.ImportPolarTests.test_explicit_legacy_application) ... ok
 test_import_public_configuration (test_import_polar.ImportPolarTests.test_import_public_configuration) ... ok
 test_reject_extra_secret (test_import_polar.ImportPolarTests.test_reject_extra_secret) ... ok
 test_wrong_environment_preserves_config (test_import_polar.ImportPolarTests.test_wrong_environment_preserves_config) ... ok
@@ -263,6 +262,19 @@ test_all_fifteen_content_pages_are_registered_before_mount (test_inventory_ui.La
 test_inventory_error_has_copyable_details_and_retry (test_inventory_ui.LayoutRegressionTests.test_inventory_error_has_copyable_details_and_retry) ... ok
 test_smoke_cli_and_actual_mapping_check_present (test_inventory_ui.LayoutRegressionTests.test_smoke_cli_and_actual_mapping_check_present) ... ok
 test_stack_mounted_in_main_layout_before_footer (test_inventory_ui.LayoutRegressionTests.test_stack_mounted_in_main_layout_before_footer) ... ok
+test_busy_apps_refused (test_local_identity.IdentityMigrationTests.test_busy_apps_refused) ... ok
+test_copy_allowlist_forces_manual_signin (test_local_identity.IdentityMigrationTests.test_copy_allowlist_forces_manual_signin) ... ok
+test_corrupt_preview_is_refused (test_local_identity.IdentityMigrationTests.test_corrupt_preview_is_refused) ... ok
+test_duplicate_profiles_refused (test_local_identity.IdentityMigrationTests.test_duplicate_profiles_refused) ... ok
+test_even_empty_existing_destination_refused (test_local_identity.IdentityMigrationTests.test_even_empty_existing_destination_refused) ... ok
+test_existing_destination_is_preserved (test_local_identity.IdentityMigrationTests.test_existing_destination_is_preserved) ... ok
+test_failed_stage_does_not_create_destination (test_local_identity.IdentityMigrationTests.test_failed_stage_does_not_create_destination) ... ok
+test_ids_paths_distinct (test_local_identity.IdentityMigrationTests.test_ids_paths_distinct) ... ok
+test_missing_appearance_and_profiles (test_local_identity.IdentityMigrationTests.test_missing_appearance_and_profiles) ... ok
+test_preview_does_not_write (test_local_identity.IdentityMigrationTests.test_preview_does_not_write) ... ok
+test_source_unknown_fields_refused (test_local_identity.IdentityMigrationTests.test_source_unknown_fields_refused) ... ok
+test_symlink_destination_refused (test_local_identity.IdentityMigrationTests.test_symlink_destination_refused) ... ok
+test_symlink_profile_refused (test_local_identity.IdentityMigrationTests.test_symlink_profile_refused) ... ok
 test_names_and_yaml (test_management.Compose.test_names_and_yaml) ... ok
 test_shell_quoting_and_sudo (test_management.Compose.test_shell_quoting_and_sudo) ... ok
 test_stage_keeps_previous_yaml (test_management.Compose.test_stage_keeps_previous_yaml) ... ok
@@ -423,6 +435,7 @@ test_absent_privacy_document (test_release_readiness.ReleaseReadiness.test_absen
 test_candidate_is_not_public_ready (test_release_readiness.ReleaseReadiness.test_candidate_is_not_public_ready) ... ok
 test_disabled_billing (test_release_readiness.ReleaseReadiness.test_disabled_billing) ... ok
 test_invalid_or_secret_like_configuration_is_not_printed (test_release_readiness.ReleaseReadiness.test_invalid_or_secret_like_configuration_is_not_printed) ... ok
+test_legacy_identity_blocked (test_release_readiness.ReleaseReadiness.test_legacy_identity_blocked) ... ok
 test_live_candidate (test_release_readiness.ReleaseReadiness.test_live_candidate) ... ok
 test_mismatched_mode (test_release_readiness.ReleaseReadiness.test_mismatched_mode) ... ok
 test_missing_desktop_file (test_release_readiness.ReleaseReadiness.test_missing_desktop_file) ... ok
@@ -507,7 +520,7 @@ test_xattrs_refuse_restore (test_time_machine.RealShell.test_xattrs_refuse_resto
 test_buttons_and_pro_guard (test_time_machine.UIWiring.test_buttons_and_pro_guard) ... ok
 
 ----------------------------------------------------------------------
-Ran 494 tests in 15.273s
+Ran 509 tests in 18.576s
 
 OK
 ```

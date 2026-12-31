@@ -14,7 +14,7 @@ sys.path.insert(0, str(ROOT))
 from serverharbor import APP_ID, __version__
 from serverharbor.polar_billing import validate_config
 
-# Intended upstream owner; repository creation and ownership remain unverified.
+# Private upstream repository and RC2 identity; public reachability remains unverified.
 PUBLIC_APP_ID = "io.github.virus40.ServerHarbor"
 
 def https_url(text):

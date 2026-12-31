@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.0.0-rc2 — 2026-12-30 — Identity transition
+
+- Switch app, assets, developer name and local testing identity to Virus40; record the real private repository URLs. Preserve the old RC1 install and cache.
+- Add an explicit host-side profile/appearance migration with read-only preview, validated allowlist, disabled auto-connect and no credential, pin, license or archive transfer.
+- Add legacy-source public Polar configuration import; no saved license is copied. Restore the customer key through the normal Pro activation UI.
+- 509 automated checks passed. RC1 owner-reported Free/Pro graphical smoke tests passed; RC2 needs its own target desktop validation.
+- Local packaging is private only, not a public submission.
+
 ## v1.0.0-rc1 — 2026-12-30 — Private release candidate
 
 - Preserve the feature-complete v0.12.0 app and storage schema; no new server operations.
