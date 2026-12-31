@@ -1385,6 +1385,9 @@ def main():
     parser.add_argument("--keyring-check",action="store_true",help="Read-only desktop password storage diagnostic; never prints passwords.")
     parser.add_argument("--version",action="version",version="ServerHarbor "+__version__)
     args=parser.parse_args()
+    from .platform_support import allows_runtime
+    if not allows_runtime(smoke=args.ui_smoke_test and not args.keyring_check):
+        parser.error("This desktop platform is not ready for live connections. Use --ui-smoke-test for the offline compatibility preview.")
     if args.keyring_check:
         state,message=Keyring().probe(); print(f"{state}: {message}"); return 0 if state=="ready" else 1
     if args.pro_preview and not args.ui_smoke_test and not load_config()["allow_preview"]:

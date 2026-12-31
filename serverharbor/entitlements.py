@@ -106,8 +106,9 @@ def api_request(config,route,code,body=None):
     except urllib.error.HTTPError as e:
         # Only controlled service errors; don't disclose HTML or credentials.
         try:
-            data=json.loads(e.read(4096)); msg=data.get("error")
-            if isinstance(msg,str) and len(msg)<=300: raise HarborError(msg)
+            with e:
+                data=json.loads(e.read(4096)); msg=data.get("error")
+                if isinstance(msg,str) and len(msg)<=300: raise HarborError(msg)
         except (ValueError,AttributeError): pass
         raise HarborError("Billing request failed. Try again later.") from e
     except (OSError,ValueError) as e: raise HarborError("Billing service is unavailable. Existing valid access is retained.") from e

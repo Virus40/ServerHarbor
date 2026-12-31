@@ -1,5 +1,17 @@
 # Changelog
 
+## v1.0.0-rc4 — 2026-12-31 — Cross-platform qualification
+- Native package manager detection and cached read-only Pacman/DNF/DNF5 queries; APT changes remain guarded and APT-only.
+- Local desktop diagnostic and Windows native GTK offline UI test launcher. Non-Linux live mode remains blocked.
+- Document Linux distribution and CPU architecture qualification; no Windows installer, remote expansion beyond tested systems, or public approval claimed.
+
+## v1.0.0-rc3 — 2026-12-31 — Release qualification fixes
+
+- Emit complete read-only setup probe records even when rolling distributions omit VERSION_ID; reject missing distro ID and keep automatic Docker installation restricted to the existing supported Ubuntu version.
+- Make release tests independent of the real screenshot metadata and current version. Require a real HTTPS link to the approved proprietary license and reject obvious review-draft markers.
+- Close failed Polar HTTP response streams without reading the body; close legacy Stripe response streams and SQLite connections while retaining commit and rollback behavior. No change to pricing, stored credentials, entitlement policy or remote mutation permissions.
+- Owner-reported RC2: 15/15 Free and 15/15 Pro-preview graphical pages passed; 509 automated tests ran with one failure and one error, now addressed in RC3. Actual live billing and remote integration remain separate release gates.
+
 ## v1.0.0-rc2 — 2026-12-30 — Identity transition
 
 - Switch app, assets, developer name and local testing identity to Virus40; record the real private repository URLs. Preserve the old RC1 install and cache.

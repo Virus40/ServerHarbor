@@ -107,6 +107,10 @@ def validate_remote(config,key):
         # personal details. Report only the status and safe edge diagnostics.
         code=exc.code
         headers=exc.headers or {}
+        # HTTPError owns a response stream even though the request failed.
+        # Close it without reading or storing the potentially sensitive body.
+        try: exc.close()
+        except OSError: pass
         is_json="application/json" in headers.get("Content-Type","").lower()
         ray=headers.get("CF-Ray","")
         ray_note=f" Ray ID: {ray}." if re.fullmatch(r"[0-9a-fA-F]{8,40}(?:-[A-Z]{3,6})?",ray) else ""

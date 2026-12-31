@@ -26,6 +26,24 @@ class SetupTests(unittest.TestCase):
     def test_real_local_readonly_probe(self):
         code,out,err=capture(["sh","-c",PROBE_COMMAND])
         self.assertEqual(code,0,err); self.assertIsInstance(parse_probe(out),Probe)
+    def test_rolling_release_without_version_id(self):
+        with tempfile.TemporaryDirectory() as d:
+            os_release=Path(d)/"os-release"
+            os_release.write_text('NAME="CachyOS"\nID=cachyos\n')
+            command=PROBE_COMMAND.replace("/etc/os-release",shlex.quote(str(os_release)))
+            code,out,err=capture(["sh","-c",command])
+            self.assertEqual(code,0,err)
+            p=parse_probe(out)
+            self.assertEqual((p.os_id,p.version),("cachyos",""))
+            self.assertFalse(p.fresh_ubuntu)
+            self.assertIn("VERSION=\nDOCKER=",out)
+    def test_missing_distro_id_is_rejected(self):
+        with tempfile.TemporaryDirectory() as d:
+            os_release=Path(d)/"os-release"
+            os_release.write_text('VERSION_ID=24.04\n')
+            code,out,err=capture(["sh","-c",PROBE_COMMAND.replace("/etc/os-release",shlex.quote(str(os_release)))])
+            self.assertEqual(code,0,err)
+            with self.assertRaises(HarborError): parse_probe(out)
     def test_incomplete_probe_rejected(self):
         with self.assertRaises(HarborError): parse_probe("ID=ubuntu\nVERSION=24.04")
     def test_docker_plan_only_fresh_ubuntu(self):

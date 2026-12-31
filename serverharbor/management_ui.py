@@ -295,12 +295,13 @@ class ManagementMixin:
 
     def build_updates(self):
         clear(self.updates_page); self.updates_page.append(label("Server & container updates","heading"))
-        self.updates_page.append(label("APT package updates • Ubuntu / Debian. Scan reads the existing server package cache; it does not refresh or install anything.","muted",True))
+        self.updates_page.append(label("Available package updates • APT, Pacman and DNF. Checks use existing repository metadata; results may be stale. No packages are installed.","muted",True))
         self.updates_page.append(button("Check available packages",self.scan_packages,"suggested-action"))
         self.package_rows=box(spacing=5); self.updates_page.append(self.package_rows)
-        self.package_checks=[]
+        self.package_checks=[]; self.package_manager=None
         if self.pro:
-            row=box(False,6); row.append(button("Refresh APT metadata",self.refresh_packages)); row.append(button("Preview selected upgrades",self.preview_packages)); self.updates_page.append(row)
+            row=box(False,6); self.package_refresh=button("Refresh APT metadata",self.refresh_packages); self.package_preview=button("Preview selected upgrades",self.preview_packages); row.append(self.package_refresh); row.append(self.package_preview); self.updates_page.append(row)
+            self.updates_page.append(label("Managed refresh and installation are APT-only; other managers are read-only.", "muted",True))
         else: self.updates_page.append(label("Pro unlocks refreshing APT metadata, previewing and applying selected package upgrades.","muted",True))
         self.updates_page.append(Gtk.Separator())
         self.updates_page.append(label("Container image updates","section"))
@@ -320,32 +321,41 @@ class ManagementMixin:
 
     def scan_packages(self):
         if not self.management_guard(): return
-        def done(result):
-            clear(self.package_rows); self.package_checks=[]
-            try: rows=parse_packages(result)
-            except HarborError as e: self.update_result.get_buffer().set_text(str(e)); self.management_done(); return
-            self.package_rows.append(label(f"{len(rows)} upgradable packages • cached metadata","section"))
+        clear(self.package_rows); self.package_checks=[]; self.package_manager=None
+        self.update_result.get_buffer().set_text("Identifying package manager and checking cached metadata…")
+        def done(value):
+            manager,rows=value
+            self.package_manager=manager
+            clear(self.package_rows)
+            self.package_rows.append(label(f"{len(rows)} available updates • {PACKAGE_LABELS[manager]} • cached metadata","section"))
             for name,version,arch,current in rows[:300]:
-                title=f"{name} ({arch}) • {current} → {version}"
-                if self.pro:
+                title=f"{name}"+(f" ({arch})" if arch else "")+f" • {current} → {version}"
+                if self.pro and manager=="apt":
                     chk=Gtk.CheckButton(label=title); self.package_rows.append(chk); self.package_checks.append((name if ":" in name or arch=="all" else name+":"+arch,chk))
                 else: self.package_rows.append(label(title,wrap=True))
             if len(rows)>300: self.package_rows.append(label("Showing first 300 packages.","muted"))
+            if manager!="apt": self.package_rows.append(label("Read-only check. Use your distribution's supported upgrade procedure.", "muted",True))
+            self.update_result.get_buffer().set_text("Cached query completed. Metadata freshness has not been verified.")
             self.management_done()
-        self.fetch(PACKAGE_SCAN,done,on_error=lambda e:self.update_result.get_buffer().set_text(e))
+        self.run_management(lambda run,pw:scan_cached_package_updates(run),done,lambda e:self.update_result.get_buffer().set_text(e))
 
     def refresh_packages(self):
         if not self.management_guard(pro=True): return
+        if self.package_manager not in (None,"apt"): return self.alert("APT only","This package manager is supported for read-only checks only.")
         p=self.selected
         def approved():
             if self.selected!=p: return
-            self.run_management(lambda run,pw:run(admin_command(PACKAGE_REFRESH,pw),None,180,True),
+            def operation(run,pw):
+                require_apt_manager(run)
+                return run(admin_command(PACKAGE_REFRESH,pw),None,180,True)
+            self.run_management(operation,
                 lambda r:self.maintenance_result(self.update_result,r,"APT metadata refresh"),
                 lambda e:self.update_result.get_buffer().set_text(e),True,True)
         self.confirm("Refresh server package lists?",f"{p.name}: apt-get update contacts configured repositories and refreshes package metadata. It does not install upgrades.",approved,"Refresh")
 
     def preview_packages(self):
         if not self.management_guard(pro=True): return
+        if self.package_manager!="apt": return self.alert("APT scan required","Check available packages on an APT server before selecting upgrades.")
         p=self.selected; names=[n for n,c in self.package_checks if c.get_active()]
         try: cmd=package_command(names,True)
         except HarborError as e: self.alert("Select packages",e); return
@@ -354,12 +364,18 @@ class ManagementMixin:
             if result[0]: return
             def apply():
                 if self.selected!=p: return
-                self.run_management(lambda run,pw:deploy_packages(self.pro,names,run,pw),
+                def operation(run,pw):
+                    require_apt_manager(run)
+                    return deploy_packages(self.pro,names,run,pw)
+                self.run_management(operation,
                     lambda r:self.maintenance_result(self.update_result,r,"Package upgrade"),
                     lambda e:self.update_result.get_buffer().set_text(e),True,True)
             # Bounded output also remains in the Updates result pane.
             self.confirm("Apply selected package upgrades?",f"{p.name}: {', '.join(names)}\n\nSimulation output:\n{result[1][-7000:]}\n\nDependencies may also change and services may restart. Package removals are blocked; no automatic reboot. The simulation will be repeated before installation.",apply,"Install upgrades",True)
-        self.fetch(cmd,done,on_error=lambda e:self.update_result.get_buffer().set_text(e))
+        def operation(run,pw):
+            require_apt_manager(run)
+            return run(cmd,None,60,False)
+        self.run_management(operation,done,lambda e:self.update_result.get_buffer().set_text(e),pro=True)
 
     def scan_images(self):
         if not self.management_guard(pro=True): return

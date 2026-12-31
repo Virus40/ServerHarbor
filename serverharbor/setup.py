@@ -6,8 +6,10 @@ import shlex
 from .core import HarborError,AuthenticationError,admin_command,parse_port,parse_docker
 
 PROBE_COMMAND=r"""export LC_ALL=C
-printf 'ID='; sed -n 's/^ID=//p' /etc/os-release | head -n 1
-printf 'VERSION='; sed -n 's/^VERSION_ID=//p' /etc/os-release | head -n 1
+# VERSION_ID is optional on rolling-release distributions. Emit complete
+# records even if a value is absent, without sourcing OS-release shell text.
+printf 'ID=%s\n' "$(sed -n 's/^ID=//p' /etc/os-release | head -n 1)"
+printf 'VERSION=%s\n' "$(sed -n 's/^VERSION_ID=//p' /etc/os-release | head -n 1)"
 printf 'DOCKER='; if command -v docker >/dev/null 2>&1; then echo yes; else echo no; fi
 printf 'DOCKERD='; if command -v dockerd >/dev/null 2>&1; then echo yes; else echo no; fi
 printf 'SOCKET='; if [ -S /var/run/docker.sock ]; then echo yes; else echo no; fi
@@ -40,7 +42,7 @@ def parse_probe(raw):
         if sep and key in ("ID","VERSION","DOCKER","DOCKERD","SOCKET","COMPOSE","SYSTEMD","APT"):
             values[key]=value.strip().strip('"')
     expected=("ID","VERSION","DOCKER","DOCKERD","SOCKET","COMPOSE","SYSTEMD","APT")
-    if any(k not in values for k in expected) or any(values[k] not in {"yes","no"} for k in expected[2:]):
+    if any(k not in values for k in expected) or not values["ID"] or any(values[k] not in {"yes","no"} for k in expected[2:]):
         raise HarborError("Incomplete server setup probe; verify the SSH account and Linux utilities.")
     return Probe(values["ID"],values["VERSION"],*(values[k]=="yes" for k in expected[2:]))
 

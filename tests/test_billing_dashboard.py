@@ -1,4 +1,4 @@
-import io,json,os,subprocess,tempfile,unittest
+import io,json,os,sqlite3,subprocess,tempfile,unittest
 from pathlib import Path
 from serverharbor.entitlements import (Billing, PLANS, MAX_LEASE, PRODUCT, code_hash, new_code, sign_claims, verify_token,
     valid_claims, trusted_checkout_url, load_config)
@@ -158,6 +158,20 @@ class BillingFlow(unittest.TestCase):
         with self.service.db() as db: db.execute("DELETE FROM purchases")
         with self.assertRaises(HarborError): self.client.refresh()
         self.assertTrue(self.client.active())
+    def test_db_context_closes_and_commits(self):
+        with self.service.db() as db:
+            db.execute("INSERT INTO purchases VALUES (?,?,?,NULL)",("test-hash","monthly",NOW))
+        with self.assertRaises(sqlite3.ProgrammingError):
+            db.execute("SELECT 1")
+        self.assertEqual(self.service.row("test-hash")["plan"],"monthly")
+    def test_db_context_closes_and_rolls_back_on_error(self):
+        with self.assertRaisesRegex(ValueError,"fixture"):
+            with self.service.db() as db:
+                db.execute("INSERT INTO purchases VALUES (?,?,?,NULL)",("test-hash","monthly",NOW))
+                raise ValueError("fixture")
+        with self.assertRaises(sqlite3.ProgrammingError):
+            db.execute("SELECT 1")
+        self.assertIsNone(self.service.row("test-hash"))
     def test_purchase_plan_conflict(self):
         self.client.begin("monthly")
         with self.assertRaises(HarborError): self.client.begin("annual")

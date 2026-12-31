@@ -68,9 +68,21 @@ def check(root, mode="live", stage="candidate", version=__version__, app_id=APP_
                 errors.append("Add 3–6 authentic screenshots with one default in AppStream.")
             elif any(not https_url(s.findtext("image")) or not (s.findtext("caption") or "").strip() for s in screenshots):
                 errors.append("Each screenshot needs a genuine HTTPS image URL and a caption.")
-            license_value = component.findtext("project_license", "")
-            if not license_value or not any((root / n).is_file() and (root / n).stat().st_size for n in ("LICENSE", "LICENSE.txt", "COPYING")):
-                errors.append("Owner must select and supply the actual project license and matching metadata.")
+            license_value = (component.findtext("project_license", "") or "").strip()
+            license_text = ""
+            for name in ("LICENSE", "LICENSE.txt", "COPYING"):
+                try:
+                    candidate = (root / name).read_text(encoding="utf-8").strip()
+                except (OSError, UnicodeError):
+                    continue
+                if candidate:
+                    license_text = candidate
+                    break
+            if (not license_value or not license_text or
+                any(marker in license_text for marker in ("REVIEW DRAFT", "[Full legal name", "[Date of adoption]"))):
+                errors.append("Owner must select and supply the actual project license and matching metadata, not a review draft.")
+            if license_value.partition("=")[0] == "LicenseRef-proprietary" and not https_url(license_value.partition("=")[2]):
+                errors.append("Proprietary license metadata must include a real HTTPS link to the approved license.")
     except (OSError, ET.ParseError):
         errors.append("Missing or malformed AppStream metadata.")
     try:

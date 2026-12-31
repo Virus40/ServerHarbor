@@ -1,3 +1,25 @@
+# ServerHarbor 1.0.0-rc4 — verification, 2026-12-31
+
+- Python 3.12.16: 529/529 automated tests passed (18.386 seconds).
+- Python 3.13.5: 529/529 passed (17.467 seconds). Both runs enabled ResourceWarning errors and logged none.
+- Twelve new tests exercise native-manager detection, ambiguous/unsupported manager rejection, read-only query selection, Pacman/DNF parsing, cache errors, APT mutation guard and non-Linux live-mode blocking. These are mocked query fixtures, not real Fedora or Arch package transactions.
+- Local platform diagnostic ran on Debian x86_64; OpenSSH tools were present and GTK/Flatpak prerequisites were absent. Live Windows execution, new Linux desktop installations, ARM64, SSH interactions and actual Polar purchases were not tested here.
+- The owner's RC3 on CachyOS/Python 3.14 passed all 517 tests and built/installed the local live Flatpak successfully. RC4 still requires target verification. Windows support is an offline UI-test developer preview only.
+- Candidate structural checks pass; publication requires stable qualification and the upstream owner-approved license and screenshot metadata. No public submission or official lint/review was performed.
+
+---
+
+# ServerHarbor 1.0.0-rc3 — verification, 2026-12-31
+
+- Python 3.12.16: 517/517 automated tests passed (18.949 seconds).
+- Python 3.13.5 with ResourceWarning reporting enabled: 517/517 passed (21.184 seconds), no ResourceWarning lines observed.
+- Python 3.14/CachyOS target not available in this development environment. The rolling-release regression uses an os-release fixture with no VERSION_ID. Retest on the target.
+- Patch applied cleanly to a simulated upstream checkout with six existing screenshot URL entries and a separate LICENSE fixture. Both were retained. Updated release-readiness tests passed 17/17 there. A missing proprietary license link was correctly flagged, and adding a syntactically valid fixture link left only the development-version blocker.
+- Owner's RC2 output: 507/509 automated tests passed; one release-fixture failure and one rolling-release probe error; both Free and Pro preview graphical tests passed 15/15 pages. RC3 fixes the two reported issues and the identified database/HTTP resource cleanup issues.
+- No actual Polar transaction, license lifecycle, live server write, GTK runtime test, official Flathub lint or independent security/legal review was performed here. RC3 remains a release candidate.
+
+---
+
 # ServerHarbor 1.0.0-rc2 — verification
 
 - 509 automated tests passed (494 from RC1 plus 15 new).

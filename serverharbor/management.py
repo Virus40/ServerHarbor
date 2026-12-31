@@ -170,6 +170,73 @@ def parse_packages(result):
         rows.append((name,version,arch,current or "unknown"))
     return rows
 
+# Inspect only native package databases, not optional tools installed on a
+# different distribution. Ambiguous systems deliberately receive no commands.
+PACKAGE_MANAGER_PROBE = r"""LC_ALL=C; export LC_ALL
+if [ -r /var/lib/dpkg/status ] && command -v apt-get >/dev/null 2>&1 && command -v apt >/dev/null 2>&1; then echo apt; fi
+if [ -d /var/lib/pacman/local ] && command -v pacman >/dev/null 2>&1; then echo pacman; fi
+if [ -d /var/lib/rpm ] || [ -d /usr/lib/sysimage/rpm ]; then
+    if command -v zypper >/dev/null 2>&1; then echo zypper
+    elif command -v dnf5 >/dev/null 2>&1; then echo dnf5
+    elif command -v dnf >/dev/null 2>&1; then echo dnf
+    fi
+fi
+"""
+PACKAGE_SCANS = {
+    "apt": PACKAGE_SCAN,
+    "pacman": "LC_ALL=C pacman -Qu --color never",
+    "dnf": "LC_ALL=C dnf --cacheonly --quiet repoquery --upgrades --queryformat '%{name}|%{arch}|%{evr}'",
+    "dnf5": "LC_ALL=C dnf5 --cacheonly --quiet repoquery --upgrades --queryformat '%{name}|%{arch}|%{evr}\\n'",
+}
+PACKAGE_LABELS = {"apt":"APT", "pacman":"Pacman", "dnf":"DNF", "dnf5":"DNF5"}
+
+def detect_package_manager(runner):
+    result=runner(PACKAGE_MANAGER_PROBE,None,15,False)
+    raw=checked(result)
+    found=raw.split()
+    if not found:
+        raise HarborError("No supported native package database detected. Package checks currently support APT, Pacman and DNF; other tools remain available.")
+    if found==["zypper"]:
+        raise HarborError("Zypper package checks are not implemented yet. Other management tools remain available.")
+    if len(found)!=1 or found[0] not in PACKAGE_SCANS:
+        raise HarborError("Package manager detection is ambiguous or returned unexpected output. No package operation was run.")
+    return found[0]
+
+def parse_cached_package_updates(manager,result):
+    if manager=="apt":
+        return parse_packages(result)
+    if manager not in PACKAGE_SCANS:
+        raise HarborError("Unsupported package manager.")
+    rc,out,err=result
+    # Pacman may return 1 for no matches. Missing sync metadata and errors
+    # must not look like a successful zero-update scan.
+    if manager=="pacman" and rc==1 and not out.strip() and not err.strip():
+        return []
+    if rc or err.strip():
+        raise HarborError("Cached package query unavailable or incomplete. Review repository metadata on the server. "+(err or out or f"Exit {rc}")[:2000])
+    rows=[]
+    for line in out.splitlines():
+        if not line.strip(): continue
+        if manager=="pacman":
+            match=re.fullmatch(r"([A-Za-z0-9@._+\-]+)\s+(\S+)\s+->\s+(\S+)",line.strip())
+            if not match: raise HarborError("Unrecognized Pacman update listing.")
+            name,current,version=match.groups()
+            rows.append((name,version,"",current))
+        else:
+            match=re.fullmatch(r"([A-Za-z0-9_+.-]+)\|([A-Za-z0-9_]+)\|([^|\s]+)",line.strip())
+            if not match: raise HarborError("Unrecognized DNF update listing.")
+            name,arch,version=match.groups()
+            rows.append((name,version,arch,"unknown"))
+    return rows
+
+def scan_cached_package_updates(runner):
+    manager=detect_package_manager(runner)
+    return manager,parse_cached_package_updates(manager,runner(PACKAGE_SCANS[manager],None,45,False))
+
+def require_apt_manager(runner):
+    if detect_package_manager(runner)!="apt":
+        raise HarborError("Managed upgrades currently support APT only. No package changes were made.")
+
 def package_command(names,preview,admin=False,password=False):
     names=list(dict.fromkeys(names))
     if not 1<=len(names)<=50 or not all(re.fullmatch(PKG_RE,n) for n in names):

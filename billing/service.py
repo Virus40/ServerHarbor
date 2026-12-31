@@ -8,6 +8,7 @@ from __future__ import annotations
 import json, os, re, sqlite3, time, urllib.request, urllib.parse, urllib.error
 from pathlib import Path
 from dataclasses import dataclass
+from contextlib import contextmanager, closing
 from serverharbor.entitlements import (PLANS, PRODUCT, MAX_LEASE, code_hash, canonical,
     sign_claims, valid_api_url, trusted_checkout_url, NoRedirect)
 from serverharbor.core import HarborError
@@ -45,6 +46,10 @@ class Stripe:
             obj=json.loads(raw)
             if not isinstance(obj,dict): raise ValueError()
             return obj
+        except urllib.error.HTTPError as exc:
+            try: exc.close()
+            except OSError: pass
+            raise StripeUnavailable("Payment provider unavailable. Try again later.") from None
         except (OSError,ValueError,HarborError): raise StripeUnavailable("Payment provider unavailable. Try again later.") from None
 
 @dataclass(frozen=True)
@@ -83,10 +88,13 @@ class Service:
         if settings.db.stat().st_mode&0o077: raise ValueError("Billing database must be owner-only.")
         with self.db() as db:
             db.execute("CREATE TABLE IF NOT EXISTS purchases (code_hash TEXT PRIMARY KEY, plan TEXT NOT NULL, created INTEGER NOT NULL, checkout_id TEXT UNIQUE)")
+    @contextmanager
     def db(self):
-        db=sqlite3.connect(self.s.db,timeout=20)
-        db.row_factory=sqlite3.Row
-        return db
+        # A SQLite Connection context commits or rolls back, but does not close.
+        with closing(sqlite3.connect(self.s.db,timeout=20)) as db:
+            db.row_factory=sqlite3.Row
+            with db:
+                yield db
     def row(self,h):
         with self.db() as db: return db.execute("SELECT * FROM purchases WHERE code_hash=?",(h,)).fetchone()
     def price(self,plan):

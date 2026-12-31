@@ -211,6 +211,17 @@ class HttpTests(unittest.TestCase):
             request=opener.return_value.open.call_args.args[0]
             self.assertEqual(json.loads(request.data)["key"],key)
             self.assertEqual(json.loads(request.data)["benefit_id"],BENEFIT)
+    def test_http_error_streams_are_closed_without_reading(self):
+        class SensitiveBody(io.BytesIO):
+            def read(self,*args,**kwargs):
+                raise AssertionError("Error body must not be read")
+        for status in (400,401,403,404,422,429,503):
+            with self.subTest(status=status),patch("serverharbor.polar_billing.urllib.request.build_opener") as opener:
+                body=SensitiveBody(KEY.encode())
+                opener.return_value.open.side_effect=urllib.error.HTTPError("url",status,"fixture",{},body)
+                with self.assertRaises(Denied if status in (400,404) else Unavailable):
+                    validate_remote(self.cfg,KEY)
+                self.assertTrue(body.closed)
     def test_not_found_denied(self):
         with patch("serverharbor.polar_billing.urllib.request.build_opener") as opener:
             opener.return_value.open.side_effect=urllib.error.HTTPError("url",404,"invalid",{},io.BytesIO(KEY.encode()))

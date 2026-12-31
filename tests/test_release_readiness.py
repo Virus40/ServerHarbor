@@ -6,7 +6,7 @@ import tempfile
 import unittest
 import xml.etree.ElementTree as ET
 from pathlib import Path
-from serverharbor import APP_ID, __version__
+from serverharbor import APP_ID
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("release_check", ROOT / "scripts/check-release.py")
@@ -32,11 +32,24 @@ class ReleaseReadiness(unittest.TestCase):
         self.save()
         (self.root / "PRIVACY.md").write_text("Test fixture only")
         self.meta = self.root / "data" / (APP_ID + ".metainfo.xml")
+        # Keep this fixture independent of the owner's evolving metadata and
+        # the actual app version. Never copy their real license or screenshots.
+        self.version = "1.0.0-rc2"
+        tree = ET.parse(self.meta)
+        component = tree.getroot()
+        for screenshots in component.findall("screenshots"):
+            component.remove(screenshots)
+        component.find("project_license").text = "LicenseRef-proprietary"
+        release = component.find("releases/release")
+        release.set("version", self.version)
+        release.set("type", "development")
+        tree.write(self.meta)
 
     def save(self):
         self.config.write_text(json.dumps(self.data))
 
     def errors(self, **kwargs):
+        kwargs.setdefault("version", self.version)
         return rc.check(self.root, **kwargs)[0]
 
     def test_live_candidate(self):
@@ -76,6 +89,34 @@ class ReleaseReadiness(unittest.TestCase):
         for term in ("stable release", "screenshots", "license"):
             self.assertTrue(any(term in x for x in e), e)
 
+    def complete_publication_fixture(self):
+        tree = ET.parse(self.meta)
+        component = tree.getroot()
+        self.version = "1.0.0"
+        release = component.find("releases/release")
+        release.set("version", self.version)
+        release.set("type", "stable")
+        component.find("project_license").text = "LicenseRef-proprietary=https://github.com/fixture/repo/blob/123abc/LICENSE"
+        shots = ET.SubElement(component, "screenshots")
+        for i in range(3):
+            row = ET.SubElement(shots, "screenshot", {"type": "default"} if i == 0 else {})
+            ET.SubElement(row, "image").text = f"https://raw.githubusercontent.com/fixture/repo/123abc/{i}.png"
+            ET.SubElement(row, "caption").text = "Fixture only"
+        tree.write(self.meta)
+        (self.root / "LICENSE").write_text("Synthetic test license only; not a legal grant.")
+    def test_completed_stable_fixture_passes_structural_checks_only(self):
+        self.complete_publication_fixture()
+        self.assertEqual(self.errors(stage="publication"), [])
+    def test_proprietary_license_requires_https_link(self):
+        self.complete_publication_fixture()
+        tree = ET.parse(self.meta)
+        tree.find("project_license").text = "LicenseRef-proprietary"
+        tree.write(self.meta)
+        self.assertTrue(any("HTTPS link" in x for x in self.errors(stage="publication")))
+    def test_draft_license_is_not_ready(self):
+        self.complete_publication_fixture()
+        (self.root / "LICENSE").write_text("REVIEW DRAFT — NOT ADOPTED")
+        self.assertTrue(any("review draft" in x for x in self.errors(stage="publication")))
     def test_legacy_identity_blocked(self):
         from serverharbor import LEGACY_APP_ID
         self.assertTrue(any("Private test app ID" in x for x in self.errors(stage="publication",app_id=LEGACY_APP_ID)))

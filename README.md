@@ -1,4 +1,6 @@
-# ServerHarbor v1.0.0-rc2 — Private release candidate
+# ServerHarbor v1.0.0-rc4 — Cross-platform qualification candidate
+
+RC4 extends cached remote package checks and prepares an offline Windows UI qualification path; it remains a Linux development release. See [Cross-platform qualification](CROSS-PLATFORM.md). Keep your adopted upstream LICENSE and screenshot metadata. Real billing, security and packaging qualification still applies.
 
 A native GTK 4/libadwaita Linux server management desktop app targeting KDE Discover (through Flatpak/Flathub). No ads, account, telemetry or server-side installer. This is a **source release**, not a published store listing and not a precompiled Flatpak. This RC uses the new Virus40 app ID and installs side by side with the old private RC1. Public repository ownership, licensing, authentic screenshots, target-desktop tests and review are still required. Start with [Release candidate checklist](RELEASE-CANDIDATE.md). The included AI-assisted local manifest is for private testing only; do not submit it to Flathub.
 
@@ -23,7 +25,7 @@ Run `python3 scripts/check-release.py --mode live` for the shipped live configur
 | Guided Docker/Portainer/container/volume setup | Yes | Yes |
 | Interactive SSH shell | Yes | Yes |
 | Remote file browsing, mkdir, upload/download | Yes | Yes |
-| APT available-update list | Yes | Yes |
+| Cached APT, Pacman and DNF available-update list | Yes | Yes |
 | Compose YAML editor, import/export and deployment | — | Yes |
 | Container registry digest checks | — | Yes |
 | APT metadata refresh, simulation and selected upgrades | — | Yes |
