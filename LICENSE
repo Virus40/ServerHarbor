@@ -1,0 +1,72 @@
+## ServerHarbor Proprietary Source-Available License
+## Version 1.0
+
+**Licensor:** Daelen James Rights, publishing as Virus40.
+
+**Effective date:** 12/30/2026.
+
+**Project:** ServerHarbor, maintained at https://github.com/Virus40/ServerHarbor.
+
+### 1. Scope and ownership
+
+These terms apply to the original ServerHarbor application code, assets and other project materials to the extent that the Licensor owns or is authorized to license the relevant rights. They apply only to materials identified as being under this license. Third-party software, libraries, documentation, separately licensed materials, and material for which exclusive rights do not exist are not subject to restrictions beyond the rights the Licensor actually has. Their own applicable licenses and notices continue to govern them. In particular, the application's AppStream metadata retains its separately declared CC0-1.0 license.
+
+Except for permissions expressly granted here or by applicable law or other applicable licenses, the Licensor reserves its rights in the covered materials.
+
+### 2. Free edition and ordinary use
+
+The Licensor grants recipients a worldwide, nonexclusive, royalty-free permission to download, install, run and make reasonable backup copies of ServerHarbor for lawful personal or internal business use. The Free edition does not require a paid subscription and is designed to support up to two active server profiles. Use of the application to administer servers is permitted only where the user has appropriate authorization. No permission to access someone else's systems is granted by this license.
+
+Paid Pro features require a valid Pro entitlement as described in section 3. The permission to run the Free edition does not grant access to Pro.
+
+### 3. Pro entitlement and billing
+
+ServerHarbor Pro requires a valid entitlement granted to the customer by the Licensor or its authorized payment and licensing provider, including any explicitly authorized evaluation or complimentary entitlement. Pro is designed to include unlimited saved server profiles and additional features. This license does not impose an additional device or server count cap beyond the applicable edition or purchase terms.
+
+Monthly and annual subscriptions provide access while the applicable paid entitlement remains valid, including any paid-through cancellation period. Recurring plans renew until canceled in accordance with the checkout terms. When an entitlement ends or is lawfully revoked, the user retains Free edition rights; the Pro entitlement no longer grants Pro access. The application is designed not to delete saved server profiles or custom layouts merely because access to Pro ends, though some functionality may be restricted until Pro is active again.
+
+A lifetime Pro purchase is a one-time payment for a non-expiring Pro entitlement, with no recurring subscription charge. This entitlement remains valid unless lawfully refunded, revoked, or terminated under applicable terms or law. It does not promise uninterrupted availability of the internet, operating systems, or third-party verification services, or a specific support or update period. Nothing in this paragraph reduces rights or remedies promised at checkout or required by law.
+
+The current implementation verifies Pro entitlements online at startup and periodically. A network outage may temporarily prevent access to Pro, including for customers with a lifetime entitlement. Online validation is not a recurring payment for the lifetime plan.
+
+Polar is the current checkout and merchant-of-record provider. Prices, renewal disclosures, taxes, cancellation, and payment/refund handling are governed by applicable purchase terms and law. Customers can manage their purchases through Polar's customer portal. These software permissions do not replace or override mandatory consumer protections or the merchant's applicable buyer terms. Unlinking a license locally is not cancellation of a subscription.
+
+A customer may use a legitimately granted entitlement for its authorized purposes; selling, transferring or supplying keys to unauthorized recipients is not permitted unless authorized by the Licensor, the applicable purchase terms, or law.
+
+### 4. Source access, private builds and modifications
+
+Recipients may obtain and inspect the publicly available covered source code, and may compile and modify a private copy for their own personal use. They may privately run those builds subject to the Free and Pro entitlement conditions above. This permission is for private local use, not a permission to supply a modified edition to others or operate a commercial service that distributes it.
+
+A private change may not remove or bypass the paid-feature entitlement requirements to obtain Pro features without a valid entitlement. This condition does not restrict independently developed software, use of separately licensed third-party material, or rights that cannot lawfully be restricted.
+
+Recipients may view and fork the public repository using GitHub functionality in accordance with GitHub's terms. The limits in this license do not purport to withdraw the rights already granted under those terms. Beyond rights granted by the hosting service, no permission to publish or distribute modified copies of the covered software is granted to ordinary recipients. The owner may separately authorize an upstream contribution or distribution in writing.
+
+### 5. Authorized packaging and distribution
+
+The Licensor expressly grants Flathub and the maintainers and infrastructure operators acting on its behalf, including its authorized build services, repositories, mirrors, caches and delivery channels, a worldwide, royalty-free, nonexclusive permission to obtain published ServerHarbor source releases, copy, build, test, package, sign, host, mirror, deliver and redistribute the official application and associated covered assets and metadata for distribution through Flathub and its supported clients.
+
+This permission also permits necessary packaging-only adjustments for compatibility with the Flatpak runtime and distribution system, including build and installation changes that do not remove or circumvent application entitlement controls or materially misrepresent the product. It permits distribution of associated upstream source and packaging inputs to the extent necessary for these activities. The authorized channels may continue to distribute copies of official versions that they were authorized to publish, including corresponding source materials and archival copies. This permission does not require users to pay for the Free application or acquire a Pro entitlement merely to download its package.
+
+A separate permission may be granted to other distributors in writing. Except for this section, section 4, GitHub's applicable terms, separately licensed material, or rights provided by law, recipients may not republish or redistribute the covered source or binaries, sell copies, offer modified copies for download, or represent their own builds as official releases.
+
+This grant covers upstream application material only. Any independently authored Flathub packaging, third-party dependencies, or other separately licensed material retains its own terms.
+
+### 6. Notices, name and integrity
+
+Preserve applicable copyright and license notices in permitted copies and builds. No permission to misrepresent authorship or imply sponsorship or endorsement is granted. This license does not grant trademark rights except for truthful descriptive identification of the official application as necessary for authorized use and distribution.
+
+### 7. Responsible server administration and support
+
+ServerHarbor can issue administrator commands, edit configuration files, change packages and containers, and perform other remote operations when authorized by the user. Users should verify host identities, review each consequential operation, and maintain independent backups and recovery procedures. A private modified build is not represented as an official supported release.
+
+The publisher and the merchant-of-record provider may provide support, refunds and other remedies under their applicable terms and obligations. Customers should use the verified support contact listed for the product and the appropriate customer portal rather than posting license keys, passwords or confidential server data publicly.
+
+### 8. Warranties, remedies and mandatory rights
+
+To the extent permitted by applicable law and subject to express commitments made with a purchase, the software is provided as available, without additional promises of uninterrupted operation, compatibility with every server or operating system, or error-free results. This does not exclude or restrict mandatory consumer rights, statutory guarantees, liability that cannot legally be excluded, or remedies available under applicable law or purchase terms.
+
+### 9. Breach and continuation
+
+A material breach of the software permissions may result in termination of the relevant permission after any notice and opportunity to remedy required by applicable law. Termination of a Pro entitlement does not itself terminate an otherwise lawful Free edition permission. Any such action is subject to applicable law and purchase terms; it does not require the deletion of a user's own server data or backups.
+
+If a term is unenforceable, the remaining terms continue to apply to the extent permitted by law. Rights independently granted under third-party licenses, GitHub's terms, and mandatory law remain unaffected.
