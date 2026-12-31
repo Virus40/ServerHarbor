@@ -1,0 +1,13 @@
+{
+  "provider": "polar",
+  "mode": "live",
+  "organization_id": "9f70d320-2730-451d-af63-ab7bf3e12803",
+  "benefit_id": "6c864d71-1d9d-4812-92c5-e9210cd33220",
+  "slug": "server-harbor",
+  "checkout_links": {
+    "monthly": "https://buy.polar.sh/polar_cl_Pkm8IT3SN9RcPXKKpY1SOANuGA8PFiaTk6Njo4Ym44U",
+    "annual": "https://buy.polar.sh/polar_cl_K3z1ELGDdVYspuqMGHHFsmkeTP3U2pLhs9CEV18tB8j",
+    "lifetime": "https://buy.polar.sh/polar_cl_JKDaGxb4p2hexC2JXzOxd7A5N0FIkF8oHAXil3G6NRZ"
+  },
+  "allow_preview": false
+}

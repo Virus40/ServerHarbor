@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.froaku.ServerHarbor</id>
+  <name>ServerHarbor</name>
+  <summary>Monitor and administer Linux servers over SSH</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>LicenseRef-proprietary</project_license>
+  <developer id="io.github.froaku">
+    <name>ServerHarbor</name>
+  </developer>
+  <description>
+    <p>ServerHarbor is a local-first Linux server management application. Connect to servers over SSH using an SSH agent or password, verify their host keys, and monitor system resources.</p>
+    <ul>
+      <li>Save up to two server profiles in the free edition without an online account.</li>
+      <li>Inspect CPU, memory, uptime, load averages and filesystem usage.</li>
+      <li>Inspect and manage systemd services and Docker containers with your existing server permissions.</li>
+      <li>Use an interactive SSH shell, browse files and check available APT package updates.</li>
+    </ul>
+    <p>The free edition has no ads or telemetry. Optional Pro features include unlimited servers, a customizable dashboard, Compose deployment, update tools, HarborGuard change intelligence, Time Machine configuration recovery points, Intelligent Recovery, staged Server Migration and a read-only Server Assistant with optional local-model explanations. Plans: US $5.99 monthly, $59.99 annually, or $79.99 lifetime; Checkout and license verification use Polar. Pro requires periodic internet access for license verification; the free edition does not require a license or an account.</p>
+  </description>
+  <launchable type="desktop-id">io.github.froaku.ServerHarbor.desktop</launchable>
+  <categories><category>System</category><category>Monitor</category></categories>
+  <content_rating type="oars-1.1" />
+  <releases>
+    <release version="1.0.0-rc1" date="2026-12-30" type="development"><description><p>First private release candidate. Includes source-readiness checks and distinct local sandbox and live build labels. Retains the existing Free and Pro capabilities.</p></description></release>
+    <release version="0.12.0" date="2026-12-30" type="development"><description><p>Improves Server Assistant with evidence-linked possible causes, selected log indicators, authorized Docker inventory retry and reviewed optional follow-up. Focus-safe GTK page rebuilding and a focused-redraw smoke test.</p></description></release>
+    <release version="0.11.0" date="2026-12-30" type="development"><description><p>Server Assistant Pro adds local rules, aliased diagnostics, reviewed optional Ollama explanations and user-selected log excerpts. No model tools or automatic actions.</p></description></release>
+    <release version="0.10.0" date="2026-12-30" type="development"><description><p>Server Migration Pro adds read-only previews, selected file and directory copying over independently pinned SSH connections, private destination staging and SHA-256 verification. Fixes GTK import ordering.</p></description></release>
+    <release version="0.9.0" date="2026-12-30" type="development"><description><p>Intelligent Recovery Pro combines read-only health, change and configuration evidence, reviewed recovery actions and a local action journal. Improves the first remembered SSH sign-in on Flatpak.</p></description></release>
+    <release version="0.8.1" date="2026-12-30" type="development"><description><p>Simplified grouped navigation, custom appearance settings and verified desktop keyring password saving.</p></description></release>
+    <release version="0.8.0" date="2026-12-30" type="development"><description><p>Pro Time Machine adds opt-in configuration recovery points, change checks, comparisons and reviewed one-file rollback.</p></description></release>
+    <release version="0.7.0" date="2026-12-30" type="development"><description><p>HarborGuard read-only server diagnostics, Pro inventory and local change timeline.</p></description></release>
+    <release version="0.6.3" date="2026-12-30" type="development"><description><p>Identify public license requests with the ServerHarbor application user agent and report safe HTTP troubleshooting details.</p></description></release>
+    <release version="0.6.2" date="2026-12-30" type="development"><description><p>Fix Polar activation for license keys with spaces in custom prefixes. Preserve exact key content and retain server-side entitlement checks.</p></description></release>
+    <release version="0.6.1" date="2026-12-30" type="development"><description><p>Configured Polar checkout links and public Pro benefit identifiers for ServerHarbor. Normal development preview is disabled.</p></description></release>
+    <release version="0.6.0" date="2026-12-30" type="development"><description><p>Polar hosted checkout, customer license validation, purchase restoration and automatic Pro access checks without a self-hosted payment service.</p></description></release>
+    <release version="0.5.0" date="2026-12-30" type="development"><description><p>Pro dashboard editor with drag reordering, themes, custom cards, per-server layouts and live preview.</p></description></release>
+    <release version="0.4.0" date="2026-12-30" type="development"><description><p>Customizable Pro dashboard, hosted checkout integration and automatic signed entitlement checks. Billing requires deployment and configuration.</p></description></release>
+    <release version="0.3.0" date="2026-12-30" type="development"><description><p>Two-server Free tier, interactive terminal, remote files, Compose stacks, package maintenance and container image digest checking.</p></description></release>
+    <release version="0.2.0" date="2026-12-30" type="development">
+      <description><p>Guided server setup, automatic connection, optional desktop keyring SSH credentials, and session-only sudo authorization.</p></description>
+    </release>
+    <release version="0.1.2" date="2026-12-30" type="development">
+      <description><p>Fixed missing tab content, added clear remote command errors, optional authorized non-interactive administrator retries, and a graphical smoke test.</p></description>
+    </release>
+    <release version="0.1.1" date="2026-12-30" type="development">
+      <description><p>Improved SSH connection flow, optional port, password authentication, profile editing and persistent removal.</p></description>
+    </release>
+    <release version="0.1.0" date="2026-12-29" type="development">
+      <description><p>Initial local testing release: SSH profiles, pinned host keys, resource metrics, systemd, Docker and command execution.</p></description>
+    </release>
+  </releases>
+</component>

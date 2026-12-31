@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=ServerHarbor
+GenericName=Server Manager
+Comment=Monitor and administer Linux servers over SSH
+Exec=serverharbor
+Icon=io.github.froaku.ServerHarbor
+Terminal=false
+Categories=System;Monitor;
+Keywords=SSH;Linux;Server;Docker;Systemd;Monitoring;
+StartupNotify=true
