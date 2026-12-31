@@ -23,6 +23,32 @@
   <launchable type="desktop-id">io.github.virus40.ServerHarbor.desktop</launchable>
   <categories><category>System</category><category>Monitor</category></categories>
   <content_rating type="oars-1.1" />
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/Virus40/ServerHarbor/aa09a53569fd9529643320c680fd99f91911ec50/screenshots/01-overview.webp</image>
+      <caption>Server resource overview</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/Virus40/ServerHarbor/aa09a53569fd9529643320c680fd99f91911ec50/screenshots/02-containers.webp</image>
+      <caption>Docker container management</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/Virus40/ServerHarbor/aa09a53569fd9529643320c680fd99f91911ec50/screenshots/03-intelligent-recovery.webp</image>
+      <caption>Pro: guided recovery priorities</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/Virus40/ServerHarbor/aa09a53569fd9529643320c680fd99f91911ec50/screenshots/04-server-assistant.webp</image>
+      <caption>Pro: server diagnostic summary</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/Virus40/ServerHarbor/aa09a53569fd9529643320c680fd99f91911ec50/screenshots/05-server-migration.webp</image>
+      <caption>Pro: staged migration between servers</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/Virus40/ServerHarbor/aa09a53569fd9529643320c680fd99f91911ec50/screenshots/06-dashboard-editor.webp</image>
+      <caption>Pro: customizable dashboard layout</caption>
+    </screenshot>
+  </screenshots>
   <releases>
     <release version="1.0.0-rc2" date="2026-12-30" type="development"><description><p>New project identity under Virus40, isolated installation, and an optional local-only migration of validated server profiles and appearance settings.</p></description></release>
     <release version="1.0.0-rc1" date="2026-12-30" type="development"><description><p>First private release candidate. Includes source-readiness checks and distinct local sandbox and live build labels. Retains the existing Free and Pro capabilities.</p></description></release>
