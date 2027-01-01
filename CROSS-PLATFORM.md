@@ -1,6 +1,6 @@
 # Desktop and remote Linux compatibility — developer qualification
 
-ServerHarbor remains **a Linux release candidate**, not a Windows release. The
+ServerHarbor 1.0.0 is prepared for Linux qualification only, not a Windows release. The
 Linux client still uses the same app ID, Flatpak runtime, Polar configuration and
 storage. No migration or second purchase is intended for a future Windows
 edition, but Windows entitlement handling has not yet been implemented or tested.
@@ -18,7 +18,7 @@ Qualification targets (actual installations required, not just fixtures):
 
 | Desktop | Architecture | Status |
 |---|---|---|
-| CachyOS/Arch KDE | x86_64 | Owner verified RC3; repeat for RC4 |
+| CachyOS/Arch KDE | x86_64 | Owner verified CachyOS RC4; repeat 1.0.0 |
 | Ubuntu LTS, Debian, Mint | x86_64 | Pending |
 | Fedora Workstation / KDE | x86_64 | Pending |
 | openSUSE Tumbleweed | x86_64 | Pending |

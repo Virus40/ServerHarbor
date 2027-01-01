@@ -1,12 +1,14 @@
-# ServerHarbor v1.0.0-rc4 — Cross-platform qualification candidate
+# ServerHarbor 1.0.0 — Linux
 
-RC4 extends cached remote package checks and prepares an offline Windows UI qualification path; it remains a Linux development release. See [Cross-platform qualification](CROSS-PLATFORM.md). Keep your adopted upstream LICENSE and screenshot metadata. Real billing, security and packaging qualification still applies.
+ServerHarbor is a native GTK4/libadwaita desktop application for administering Linux servers over SSH. The free edition supports two active server profiles without advertisements, telemetry or a required account. Optional Pro access is available through Polar.
 
-A native GTK 4/libadwaita Linux server management desktop app targeting KDE Discover (through Flatpak/Flathub). No ads, account, telemetry or server-side installer. This is a **source release**, not a published store listing and not a precompiled Flatpak. This RC uses the new Virus40 app ID and installs side by side with the old private RC1. Public repository ownership, licensing, authentic screenshots, target-desktop tests and review are still required. Start with [Release candidate checklist](RELEASE-CANDIDATE.md). The included AI-assisted local manifest is for private testing only; do not submit it to Flathub.
+This source checkout uses the Linux application ID `io.github.virus40.ServerHarbor`. Windows live connections and installation remain unsupported. The project targets Linux Flatpak distribution; KDE Discover or Flathub availability is **not** implied by this source version.
 
-## Private RC and store preparation
+## Release preparation
 
-Run `python3 scripts/check-release.py --mode live` for the shipped live configuration (or `--mode sandbox` for a separately configured private sandbox copy). `--stage publication` deliberately blocks this RC. The new identity is implemented and the repository has been created privately; public reachability and publication checks remain outstanding. Proprietary/source-available release terms have not yet been supplied. Read the [qualification checklist](RELEASE-CANDIDATE.md) before any public release.
+The 1.0.0 version is prepared from the qualified RC4 source without feature changes. See [Linux launch checklist](LINUX-RELEASE.md) for local build verification, remaining manual checks and human release sign-off. Read the [qualification checklist](RELEASE-CANDIDATE.md) for detailed test procedures and [platform coverage](CROSS-PLATFORM.md) for limitations.
+
+Run `python3 scripts/check-release.py --mode live --stage publication` to check local version and upstream metadata structure. It is not a security audit, integration test or Flathub approval. Keep the owner's approved LICENSE and real screenshot metadata. The AI-assisted local development manifest is not a Flathub submission manifest.
 
 ## Editions
 
@@ -40,7 +42,7 @@ Run `python3 scripts/check-release.py --mode live` for the shipped live configur
 | Fleet view, scheduled monitoring, alerts | — | Planned |
 | Payment/entitlements | No purchase required | Monthly $5.99 / annual $59.99 / lifetime $79.99 |
 
-Pro uses Polar-hosted checkout, customer portal and direct public-client license validation. This archive includes the supplied live Polar public organization/benefit IDs and three permanent checkout links. No merchant API credentials, payment data or customer license keys are included. No hosted payment server is needed. Ordinary --pro-preview is disabled. Keep this release private until sandbox and actual checkout lifecycle tests, account approval, and the target desktop build are complete. To make an independent sandbox build, use scripts/configure-polar.py in a separate source copy with sandbox public configuration. See [Polar setup](billing/POLAR-SETUP.md).
+Pro uses Polar-hosted checkout, customer portal and direct public-client license validation. This archive includes the supplied live Polar public organization/benefit IDs and three permanent checkout links. No merchant API credentials, payment data or customer license keys are included. No hosted payment server is needed. Ordinary --pro-preview is disabled. Keep production sales and installer publication on hold until the remaining billing lifecycle, independent review and target build checks in LINUX-RELEASE.md are complete. To make an independent sandbox build, use scripts/configure-polar.py in a separate source copy with sandbox public configuration. See [Polar setup](billing/POLAR-SETUP.md).
 
 
 ## Navigation and appearance
@@ -314,7 +316,7 @@ The Upgrade dialog opens Polar's hosted checkout in the browser. After purchase,
 
 ## Terminal, files, Compose and updates
 
-**Terminal (Free/Pro):** Open the Terminal tab after verifying the host key. The embedded VTE GTK4 widget starts OpenSSH with an allocated PTY, strict pinned known-hosts checking and the selected port. Type your password or other interactive prompts directly into the terminal; the app does not inject remembered passwords into the shell. The shell is separate from dashboard requests and remains open when moving between tabs; changing the selected server, disconnecting or closing the window ends it. This uses the SSH agent or interactive sign-in, with no host filesystem permissions added. Native source execution needs the GTK4 VTE typelib; the local Flatpak manifest includes pinned VTE and FastFloat dependency sources. The actual build and PTY behavior have not yet been verified.
+**Terminal (Free/Pro):** Open the Terminal tab after verifying the host key. The embedded VTE GTK4 widget starts OpenSSH with an allocated PTY, strict pinned known-hosts checking and the selected port. Type your password or other interactive prompts directly into the terminal; the app does not inject remembered passwords into the shell. The shell is separate from dashboard requests and remains open when moving between tabs; changing the selected server, disconnecting or closing the window ends it. This uses the SSH agent or interactive sign-in, with no host filesystem permissions added. Native source execution needs the GTK4 VTE typelib; the local Flatpak manifest includes pinned VTE and FastFloat dependency sources. The RC4 local x86_64 Flatpak build was owner-verified; real PTY behavior remains part of the target integration checklist.
 
 **Files (Free/Pro):** Browse the selected account's remote home or an absolute directory, open subdirectories, move up, create a folder, upload and download. A remote Python 3 interpreter is required. This preview uses bounded SSH stdin/stdout, not SFTP. Individual transfers support regular files up to 4 MiB and listings up to 1,000 entries. Uploads refuse existing destinations and leaf symlinks. Downloads refuse symlinks, directories and other special files. No recursive copy, delete, rename or file-content editor. Local file selection uses the desktop chooser; a local replacement requires explicit confirmation. Files use ordinary account permissions, not sudo.
 

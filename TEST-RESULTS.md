@@ -1,3 +1,14 @@
+# ServerHarbor 1.0.0 — Linux prepublication verification, 2026-12-31
+
+- Python 3.12: 529/529 tests passed (18.888 seconds); Python 3.13: 529/529 passed (17.848 seconds). Both used ResourceWarning errors.
+- Application code differs from RC4 only in the version constant. Other changes are upstream release metadata and release documentation; no new permissions or remote operations.
+- Owner RC4 CachyOS/Python 3.14.10 qualification: 529/529 tests, local live Flatpak build/install, installed source/metadata and billing config checks, AppStream validator, 15/15 Free + 15/15 synthetic Pro UI, Secret Service diagnostic passed.
+- Owner subsequently confirmed remembered SSH password after restart, sandbox Pro activation persisting through restart and sandbox revocation returning to Free. Not independently witnessed. No claim of paid-through cancellation, actual renewal, lifetime refund, other distro integration or independent security review.
+- Candidate structural check passed. Final Linux desktop rebuild and publication structure check with the owner's real license/screenshot metadata are required; external reachability and rights still require human verification.
+- No Windows live test, production charge, live server write, independent dependency/security audit, official Flathub lint, upload or release publication performed. See LINUX-RELEASE.md.
+
+---
+
 # ServerHarbor 1.0.0-rc4 — verification, 2026-12-31
 
 - Python 3.12.16: 529/529 automated tests passed (18.386 seconds).

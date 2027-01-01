@@ -50,10 +50,7 @@
     </screenshot>
   </screenshots>
   <releases>
-    <release version="1.0.0-rc4" date="2026-12-31" type="development"><description><p>Cached package update checks for additional Linux distributions and platform qualification diagnostics.</p></description></release>
-    <release version="1.0.0-rc3" date="2026-12-31" type="development"><description><p>Release qualification fixes: rolling-release setup detection, deterministic release checks, proprietary license link validation and resource cleanup in billing code.</p></description></release>
-    <release version="1.0.0-rc2" date="2026-12-30" type="development"><description><p>New project identity under Virus40, isolated installation, and an optional local-only migration of validated server profiles and appearance settings.</p></description></release>
-    <release version="1.0.0-rc1" date="2026-12-30" type="development"><description><p>First private release candidate. Includes source-readiness checks and distinct local sandbox and live build labels. Retains the existing Free and Pro capabilities.</p></description></release>
+    <release version="1.0.0" date="2026-12-31" type="stable"><description><p>First Linux version. Includes local SSH server administration, optional Pro dashboard customization, recovery tools, migration, and Polar license validation.</p></description></release>
     <release version="0.12.0" date="2026-12-30" type="development"><description><p>Improves Server Assistant with evidence-linked possible causes, selected log indicators, authorized Docker inventory retry and reviewed optional follow-up. Focus-safe GTK page rebuilding and a focused-redraw smoke test.</p></description></release>
     <release version="0.11.0" date="2026-12-30" type="development"><description><p>Server Assistant Pro adds local rules, aliased diagnostics, reviewed optional Ollama explanations and user-selected log excerpts. No model tools or automatic actions.</p></description></release>
     <release version="0.10.0" date="2026-12-30" type="development"><description><p>Server Migration Pro adds read-only previews, selected file and directory copying over independently pinned SSH connections, private destination staging and SHA-256 verification. Fixes GTK import ordering.</p></description></release>

@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.0 — 2026-12-31 — Linux stable-version preparation
+
+- Promote RC4 application and AppStream version to 1.0.0 for final local qualification. No functional, pricing, credential-storage, entitlement-policy, permissions or platform changes.
+- Record owner-reported RC4 x86_64 desktop qualification, remembered SSH login, sandbox Pro activation across restart and sandbox revocation returning to Free.
+- Document remaining human sign-off and GitHub distribution process. This record is not proof that a public release or Flathub acceptance occurred.
+
 ## v1.0.0-rc4 — 2026-12-31 — Cross-platform qualification
 - Native package manager detection and cached read-only Pacman/DNF/DNF5 queries; APT changes remain guarded and APT-only.
 - Local desktop diagnostic and Windows native GTK offline UI test launcher. Non-Linux live mode remains blocked.

@@ -1,8 +1,8 @@
-# ServerHarbor 1.0.0-rc4 — cross-platform qualification and public release preparation
+# Historical RC qualification — ServerHarbor 1.0.0
 
 RC3 follows owner-reported RC2 UI smoke success (15/15 each tier) and fixes the reported setup/test errors and resource warnings. Existing upstream license and screenshots are intentionally not replaced. The checker now also requires an HTTPS link to the approved proprietary license. RC4 adds additional cached package queries and starts native Windows UI qualification. See [Cross-platform qualification](CROSS-PLATFORM.md). Repeat target tests before stable promotion.
 
-**Status: private RC, not submitted, not approved, not a public stable release.** Freeze feature development while qualifying this build. Keep the previously working RC1 installation and archive available for rollback. Public publication requires a separate stable source release after completing the checks below.
+**Historical RC checklist.** The owner reported RC4 automated and graphical qualification plus remembered SSH login, sandbox Pro restart and revocation success. The current 1.0.0 preparation uses [LINUX-RELEASE.md](LINUX-RELEASE.md) for status and remaining sign-off. Keep the working RC4 source tag and Flatpak bundle for rollback. The procedures below describe the earlier candidates and remain useful for independent testing; historical status statements do not describe the current source version.
 
 ## 1. Local testing
 
